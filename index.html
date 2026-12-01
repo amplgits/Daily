@@ -1149,8 +1149,7 @@
       el.className = 'completed-card';
       const canReopen = Date.now() - task.completedAt <= reopenDays * DAY_MS;
       const label = new Date(task.completedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-      const age = daysPending(task, msToDate(task.completedAt));
-      const history = 'Added ' + formatDateShort(taskDate(task)) + ' \u00b7 pending ' + age + 'd';
+      const history = 'Added ' + formatDateShort(taskDate(task));
       el.innerHTML =
         '<div class="completed-card-main"><div class="completed-card-title">' + escapeHtml(task.title) + '</div>' + metaHtml(task) +
         '<div class="completed-card-history">' + escapeHtml(history) + '</div>' +
