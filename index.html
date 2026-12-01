@@ -109,9 +109,8 @@
     .badge-new { background: var(--primary-soft); color: var(--primary); }
     .badge-saving { background: var(--gold-soft); color: var(--gold); font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
     .corner-suit { font-size: 20px; color: var(--ink-soft); opacity: .5; }
-    .card-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 10px 2px; overflow: hidden; }
+    .card-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; justify-content: safe center; padding: 10px 2px; overflow: hidden; }
     .card-body h3 { font-size: 23px; line-height: 1.25; font-weight: 600; margin-bottom: 8px; word-break: break-word; }
-    .card-body p { font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin: 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
     .card-actions { display: flex; justify-content: space-around; align-items: center; padding-top: 8px; }
     .act-btn { width: 54px; height: 54px; border-radius: 50%; border: none; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); }
     .act-delete { background: var(--coral-soft); color: var(--coral); }
@@ -144,7 +143,6 @@
     .board-card-top { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; padding-right: 34px; }
     .badge-date { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); }
     .board-card-title { font-family: var(--font-display); font-size: 15.5px; font-weight: 600; margin-bottom: 4px; word-break: break-word; }
-    .board-card-notes { font-size: 12.5px; color: var(--ink-soft); margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
     .board-card-actions { display: flex; gap: 6px; justify-content: flex-end; }
     .mini-btn { width: 32px; height: 32px; border-radius: 50%; border: none; font-size: 13px; display: flex; align-items: center; justify-content: center; }
     .mini-delete { background: var(--coral-soft); color: var(--coral); }
@@ -164,7 +162,6 @@
     .completed-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
     .completed-card-main { min-width: 0; }
     .completed-card-title { font-family: var(--font-display); font-size: 15px; font-weight: 600; word-break: break-word; }
-    .completed-card-notes { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
     .completed-card-history { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); margin-top: 5px; }
     .completed-card-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
     .completed-card-date { font-family: var(--font-mono); font-size: 11px; color: var(--emerald); font-weight: 700; white-space: nowrap; background: var(--primary-soft); padding: 5px 10px; border-radius: 999px; }
@@ -205,6 +202,16 @@
     .completed-card-main .meta-chip { background: var(--primary-soft); }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field-row .field { min-width: 0; }
+
+    /* ---------- REMARKS / SM SIR'S REMARKS ---------- */
+    .remark { margin-bottom: 8px; padding-left: 9px; border-left: 3px solid var(--card-border); }
+    .remark.sm { border-left-color: var(--gold); }
+    .remark-label { display: block; font-size: 10.5px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .4px; }
+    .remark-text { font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); white-space: pre-line; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .task-card .remark-text { font-size: 13.5px; }
+    .completed-card-main .remark { margin: 6px 0 0; }
+    .completed-card-main .remark-text { display: block; }
+    .readonly-box { max-height: 130px; overflow-y: auto; padding: 10px 14px; border-radius: 13px; background: var(--primary-soft); font-size: 14px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
 
     /* ---------- MODALS ---------- */
     .modal-overlay { position: fixed; inset: 0; background: var(--overlay); display: flex; align-items: flex-end; justify-content: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
@@ -382,9 +389,13 @@
       </div>
       <datalist id="siteOptions"></datalist>
       <datalist id="respOptions"></datalist>
+      <div class="field hidden" id="taskNotesField">
+        <label>Remarks (view only, change it in the Sheet)</label>
+        <div class="readonly-box" id="taskNotesView"></div>
+      </div>
       <div class="field">
-        <label for="taskNotesInput">Remarks (optional)</label>
-        <textarea id="taskNotesInput" maxlength="2000" placeholder="Any details worth remembering..."></textarea>
+        <label for="taskSmInput">SM Sir's Remarks (optional)</label>
+        <textarea id="taskSmInput" maxlength="2000" placeholder="Type SM Sir's remarks..."></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn btn-ghost" id="taskCancelBtn">Cancel</button>
@@ -503,8 +514,14 @@
       return chips ? '<div class="meta-row">' + chips + '</div>' : '';
     }
 
+    // Both remark fields, labelled. "Remarks" comes from the Sheet; the app edits only SM Sir's.
+    function remarksHtml(t) {
+      const block = (cls, label, text) => text ? '<div class="remark ' + cls + '"><span class="remark-label">' + label + '</span><span class="remark-text">' + escapeHtml(text) + '</span></div>' : '';
+      return block('', 'Remarks', t.notes) + block('sm', 'SM Sir&#39;s Remarks', t.smRemarks);
+    }
+
     function normalizeTask(t) {
-      return { id: t.id, title: t.title || '', site: t.site || '', responsibility: t.responsibility || '', notes: t.notes || '', status: t.status === 'completed' ? 'completed' : 'active',
+      return { id: t.id, title: t.title || '', site: t.site || '', responsibility: t.responsibility || '', notes: t.notes || '', smRemarks: t.smRemarks || '', status: t.status === 'completed' ? 'completed' : 'active',
         order: t.order || 0, deferUntil: t.deferUntil || null, scheduledDate: t.scheduledDate || null,
         pendingDays: t.pendingDays || 0, createdAt: t.createdAt || 0, createdDate: t.createdDate || null, completedAt: t.completedAt || null };
     }
@@ -663,18 +680,18 @@
     }
 
     async function addTask(fields, targetDate) {
-      const { title, site, responsibility, notes } = fields;
+      const { title, site, responsibility, smRemarks } = fields;
       if (!guardOnline()) return;
       const today = dateStr(0);
       const isFuture = !!(targetDate && targetDate > today);
       const tmpId = 'tmp-' + Date.now();
-      tasks[tmpId] = { id: tmpId, title, site, responsibility, notes, status: 'active', order: Date.now(), deferUntil: null,
+      tasks[tmpId] = { id: tmpId, title, site, responsibility, notes: '', smRemarks, status: 'active', order: Date.now(), deferUntil: null,
         scheduledDate: isFuture ? targetDate : null, pendingDays: 0,
         createdAt: targetDate ? new Date(targetDate + 'T00:00:00').getTime() : Date.now(), createdDate: targetDate || today, completedAt: null };
       renderCurrentView();
       inflight++;
       try {
-        const r = await api('add', { title, site, responsibility, notes, targetDate: targetDate || null });
+        const r = await api('add', { title, site, responsibility, smRemarks, targetDate: targetDate || null });
         delete tasks[tmpId];
         tasks[r.task.id] = normalizeTask(r.task);
         noteLM(r.lm);
@@ -868,7 +885,7 @@
       card.innerHTML =
         '<div class="swipe-overlay"></div>' +
         '<div class="card-top">' + badge + '<span class="corner-suit">' + SUITS[index % 4] + '</span></div>' +
-        '<div class="card-body"><h3>' + escapeHtml(task.title) + '</h3>' + metaHtml(task) + (task.notes ? '<p>' + escapeHtml(task.notes) + '</p>' : '') + '</div>' +
+        '<div class="card-body"><h3>' + escapeHtml(task.title) + '</h3>' + metaHtml(task) + remarksHtml(task) + '</div>' +
         (index === 0 ? '<div class="card-actions">' +
           '<button class="act-btn act-delete" title="Delete" aria-label="Delete">&#10007;</button>' +
           '<button class="act-btn act-edit" title="Edit" aria-label="Edit">&#9998;</button>' +
@@ -985,7 +1002,7 @@
         '<button class="mini-btn mini-flip" title="' + (colName === 'today' ? 'Move to Snoozed' : 'Move to Today') + '" aria-label="Flip">&#128260;</button>' +
         '<div class="board-card-top">' + taskBadge(task) + (colName === 'snoozed' ? '<span class="badge-date">back ' + escapeHtml(task.deferUntil) + '</span>' : '') + '</div>' +
         '<div class="board-card-title">' + escapeHtml(task.title) + '</div>' + metaHtml(task) +
-        (task.notes ? '<div class="board-card-notes">' + escapeHtml(task.notes) + '</div>' : '') +
+        remarksHtml(task) +
         '<div class="board-card-actions"><button class="mini-btn mini-delete" title="Delete" aria-label="Delete">&#10007;</button>' +
         '<button class="mini-btn mini-edit" title="Edit" aria-label="Edit">&#9998;</button>' +
         '<button class="mini-btn mini-complete" title="Complete" aria-label="Complete">&#10003;</button></div>';
@@ -1077,7 +1094,7 @@
         : (age > 0 ? '<span class="badge-pending">&#9203; ' + age + 'd</span>' : '<span class="badge-new">&#10022; ' + (task.scheduledDate ? 'scheduled' : 'task') + '</span>');
       el.innerHTML = '<div class="board-card-top">' + label + '</div>' +
         '<div class="board-card-title">' + escapeHtml(task.title) + '</div>' + metaHtml(task) +
-        (task.notes ? '<div class="board-card-notes">' + escapeHtml(task.notes) + '</div>' : '') +
+        remarksHtml(task) +
         '<div class="board-card-actions"><button class="mini-btn mini-delete" aria-label="Delete">&#10007;</button><button class="mini-btn mini-edit" aria-label="Edit">&#9998;</button><button class="mini-btn mini-complete" aria-label="Complete">&#10003;</button></div>';
       el.querySelector('.mini-delete').addEventListener('click', () => openConfirm('delete', id, task.title));
       el.querySelector('.mini-edit').addEventListener('click', () => openEditModal(id));
@@ -1137,7 +1154,7 @@
       el.innerHTML =
         '<div class="completed-card-main"><div class="completed-card-title">' + escapeHtml(task.title) + '</div>' + metaHtml(task) +
         '<div class="completed-card-history">' + escapeHtml(history) + '</div>' +
-        (task.notes ? '<div class="completed-card-notes">' + escapeHtml(task.notes) + '</div>' : '') + '</div>' +
+        remarksHtml(task) + '</div>' +
         '<div class="completed-card-side"><span class="completed-card-date">' + escapeHtml(label) + '</span>' +
         (canReopen ? '<button class="reopen-btn">Reopen</button>' : '') + '</div>';
       const rb = el.querySelector('.reopen-btn');
@@ -1205,7 +1222,10 @@
       $('taskTitleInput').value = task ? task.title : '';
       $('taskSiteInput').value = task ? task.site || '' : '';
       $('taskRespInput').value = task ? task.responsibility || '' : '';
-      $('taskNotesInput').value = task ? task.notes || '' : '';
+      const notes = task ? task.notes || '' : '';
+      $('taskNotesView').textContent = notes;
+      $('taskNotesField').classList.toggle('hidden', !notes);
+      $('taskSmInput').value = task ? task.smRemarks || '' : '';
       fillOptions('siteOptions', 'site');
       fillOptions('respOptions', 'responsibility');
       $('taskModal').classList.add('show');
@@ -1219,7 +1239,7 @@
       if (!guardTmp(id) || !tasks[id]) return;
       editingTaskId = id; addTaskDate = null;
       const t = tasks[id];
-      editingOriginal = { title: t.title, site: t.site, responsibility: t.responsibility, notes: t.notes };
+      editingOriginal = { title: t.title, site: t.site, responsibility: t.responsibility, smRemarks: t.smRemarks };
       showTaskModal('Edit task', 'What needs doing?', tasks[id]);
     }
     $('taskCancelBtn').addEventListener('click', () => closeModal('taskModal'));
@@ -1227,12 +1247,12 @@
       const title = $('taskTitleInput').value.trim();
       const site = $('taskSiteInput').value.trim();
       const responsibility = $('taskRespInput').value.trim();
-      const notes = $('taskNotesInput').value.trim();
+      const smRemarks = $('taskSmInput').value.trim();
       if (!title) { toast('Give the task a title first.'); return; }
       const targetDate = addTaskDate, editId = editingTaskId;
       closeModal('taskModal');
       addTaskDate = null; editingTaskId = null;
-      const fields = { title, site, responsibility, notes };
+      const fields = { title, site, responsibility, smRemarks };
       if (!editId) { await addTask(fields, targetDate); return; }
       // Send only what was changed here, so newer Sheet edits are not overwritten.
       const changed = {};
